@@ -118,12 +118,23 @@ class _SignupPageState extends State<SignupPage> {
                 ),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Sign up button pressed'),
-                    ),
+                    const SnackBar(content: Text('Sign up button pressed')),
                   );
+                  Navigator.pushReplacementNamed(context, '/dashboard');
                 },
                 child: const Text('Create Account'),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Center(
+              child: TextButton(
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, '/login');
+                },
+                child: Text(
+                  'Already have an account? Log In',
+                  style: TextStyle(color: brown),
+                ),
               ),
             ),
           ],

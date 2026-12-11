@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'onboarding_pages.dart';
 
 class OnboardingPages extends StatefulWidget {
   const OnboardingPages({super.key});
@@ -19,20 +18,17 @@ class _OnboardingPagesState extends State<OnboardingPages> {
     {
       'icon': Icons.palette_outlined,
       'title': 'Welcome to AGMS',
-      'description':
-          'Discover a better way to manage art galleries and explore beautiful artworks.',
+      'description': 'Discover a better way to manage art galleries and explore beautiful artworks.',
     },
     {
       'icon': Icons.image_outlined,
       'title': 'Explore Artworks',
-      'description':
-          'Browse amazing artworks, discover talented artists and explore different art categories.',
+      'description': 'Browse amazing artworks, discover talented artists and explore different art categories.',
     },
     {
       'icon': Icons.collections_bookmark_outlined,
       'title': 'Manage Your Collection',
-      'description':
-          'Keep track of your favourite artworks, exhibitions and art collections in one place.',
+      'description': 'Keep track of your favourite artworks, exhibitions and art collections in one place.',
     },
   ];
 
@@ -43,12 +39,7 @@ class _OnboardingPagesState extends State<OnboardingPages> {
         curve: Curves.easeInOut,
       );
     } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const OnboardingPages(),
-        ),
-      );
+      Navigator.pushReplacementNamed(context, '/login');
     }
   }
 
@@ -64,17 +55,9 @@ class _OnboardingPagesState extends State<OnboardingPages> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const OnboardingPages(),
-                    ),
-                  );
+                  Navigator.pushReplacementNamed(context, '/login');
                 },
-                child: Text(
-                  'Skip',
-                  style: TextStyle(color: brown),
-                ),
+                child: Text('Skip', style: TextStyle(color: brown)),
               ),
             ),
 
@@ -94,11 +77,7 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          pages[index]['icon'],
-                          size: 130,
-                          color: brown,
-                        ),
+                        Icon(pages[index]['icon'], size: 130, color: brown),
 
                         const SizedBox(height: 50),
 
@@ -139,9 +118,7 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                   height: 8,
                   width: currentPage == index ? 25 : 8,
                   decoration: BoxDecoration(
-                    color: currentPage == index
-                        ? brown
-                        : Colors.grey.shade300,
+                    color: currentPage == index ? brown : Colors.grey.shade300,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -162,9 +139,7 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                     foregroundColor: Colors.white,
                   ),
                   onPressed: nextPage,
-                  child: Text(
-                    currentPage == 2 ? 'Get Started' : 'Next',
-                  ),
+                  child: Text(currentPage == 2 ? 'Get Started' : 'Next'),
                 ),
               ),
             ),

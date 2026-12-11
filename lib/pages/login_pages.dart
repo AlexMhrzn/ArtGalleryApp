@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dashboard_pages.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -12,7 +11,6 @@ class _LoginPageState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
-  String accountRole = 'Collector';
   bool showPassword = false;
 
   final Color brown = const Color(0xFF4A2B0B);
@@ -22,14 +20,6 @@ class _LoginPageState extends State<LoginPage> {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
-  }
-
-  void fillCredentials(String email, String password, String role) {
-    setState(() {
-      emailController.text = email;
-      passwordController.text = password;
-      accountRole = role;
-    });
   }
 
   @override
@@ -43,18 +33,12 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const Text(
                 'AGMS Mobile',
-                style: TextStyle(
-                  fontSize: 23,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 8),
 
-              const Divider(
-                thickness: 2,
-                color: Colors.blue,
-              ),
+              const Divider(thickness: 2, color: Colors.blue),
 
               const SizedBox(height: 12),
 
@@ -75,9 +59,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: Center(child: Text('Register')),
-                  ),
+                  Expanded(child: Center(child: Text('Register'))),
                 ],
               ),
 
@@ -128,35 +110,6 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              const SizedBox(height: 16),
-
-              const Text(
-                'Account Role',
-                style: TextStyle(color: Colors.black54),
-              ),
-
-              Wrap(
-                spacing: 8,
-                children: ['Collector', 'Artist', 'Admin'].map((role) {
-                  return Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Radio<String>(
-                        value: role,
-                        groupValue: accountRole,
-                        activeColor: brown,
-                        onChanged: (value) {
-                          setState(() {
-                            accountRole = value!;
-                          });
-                        },
-                      ),
-                      Text(role),
-                    ],
-                  );
-                }).toList(),
-              ),
-
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -166,12 +119,7 @@ class _LoginPageState extends State<LoginPage> {
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const DashboardPage(),
-                      ),
-                    );
+                    Navigator.pushReplacementNamed(context, '/dashboard');
                   },
                   child: const Text('Log In'),
                 ),
@@ -192,12 +140,7 @@ class _LoginPageState extends State<LoginPage> {
 
                   TextButton(
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LoginPage(),
-                        ),
-                      );
+                      Navigator.pushNamed(context, '/signup');
                     },
                     child: Text(
                       'Create an account',
@@ -206,79 +149,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ],
               ),
-
-              const Divider(height: 28),
-
-              const Text(
-                'STUDENT TEST CREDENTIALS',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              credentialLink(
-                'Collector: alex.maharjan@agms.edu.np / curator2024',
-                () {
-                  fillCredentials(
-                    'alex.maharjan@agms.edu.np',
-                    'curator2024',
-                    'Collector',
-                  );
-                },
-              ),
-
-              credentialLink(
-                'Artist: rix.prajapati@agms.edu.np / canvas2024',
-                () {
-                  fillCredentials(
-                    'rix.prajapati@agms.edu.np',
-                    'canvas2024',
-                    'Artist',
-                  );
-                },
-              ),
-
-              credentialLink(
-                'Admin: sysadmin@agms.edu.np / galleryAdmin99',
-                () {
-                  fillCredentials(
-                    'sysadmin@agms.edu.np',
-                    'galleryAdmin99',
-                    'Admin',
-                  );
-                },
-              ),
-
-              const SizedBox(height: 6),
-
-              const Text(
-                '* Click any link above to auto-populate fields.',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: Colors.black54,
-                ),
-              ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget credentialLink(String text, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontSize: 12,
-            decoration: TextDecoration.underline,
-            color: Colors.black87,
           ),
         ),
       ),

@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
+
 import 'dart:async';
-import 'onboarding_pages.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,7 +10,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   final Color brown = const Color(0xFF4A2B0B);
 
   @override
@@ -19,12 +17,8 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
 
     Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const OnboardingPages(),
-        ),
-      );
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, '/onboarding');
     });
   }
 
@@ -36,7 +30,6 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             const Icon(
               Icons.palette_outlined,
               size: 100,
@@ -58,18 +51,12 @@ class _SplashScreenState extends State<SplashScreen> {
 
             const Text(
               'Art Gallery Management System',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.black54,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.black54),
             ),
 
             const SizedBox(height: 40),
 
-            const CircularProgressIndicator(
-              color: Color(0xFF4A2B0B),
-            ),
-
+            const CircularProgressIndicator(color: Color(0xFF4A2B0B)),
           ],
         ),
       ),
