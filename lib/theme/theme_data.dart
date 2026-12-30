@@ -17,6 +17,8 @@ ThemeData getApplicationTheme() {
       foregroundColor: Colors.white,
       elevation: 1,
       titleTextStyle: TextStyle(
+        fontFamily: 'OpenSans',
+        fontStyle: FontStyle.italic,
         fontSize: 18,
         color: Colors.white,
         fontWeight: FontWeight.w600,
@@ -28,14 +30,23 @@ ThemeData getApplicationTheme() {
         foregroundColor: Colors.white,
         elevation: 1,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(
+          fontFamily: 'OpenSansCondensed',
+          fontStyle: FontStyle.italic,
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: applicationPrimaryColor,
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(
+          fontFamily: 'OpenSansSemiCondensed',
+          fontStyle: FontStyle.italic,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(

@@ -87,8 +87,10 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                           pages[index]['title'],
                           textAlign: TextAlign.center,
                           style: const TextStyle(
+                            fontFamily: 'OpenSans',
+                            fontStyle: FontStyle.italic,
                             fontSize: 26,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
 

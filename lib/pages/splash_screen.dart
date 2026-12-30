@@ -39,8 +39,10 @@ class _SplashScreenState extends State<SplashScreen> {
             const Text(
               'AGMS Mobile',
               style: TextStyle(
+                fontFamily: 'OpenSans',
+                fontStyle: FontStyle.italic,
                 fontSize: 28,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w800,
                 color: applicationPrimaryColor,
               ),
             ),
