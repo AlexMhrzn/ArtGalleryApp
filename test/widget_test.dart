@@ -18,6 +18,16 @@ void main() {
     expect(find.text('Earthy Textures'), findsOneWidget);
     expect(find.byType(BottomNavigationBar), findsOneWidget);
 
+    final bottomNavigationBar = tester.widget<BottomNavigationBar>(
+      find.byType(BottomNavigationBar),
+    );
+    expect(bottomNavigationBar.items.map((item) => item.label).toList(), [
+      'Home',
+      'Exhibitions',
+      'Explore',
+      'Profile',
+    ]);
+
     await tester.tap(find.byIcon(Icons.inventory_2_outlined));
     await tester.pumpAndSettle();
     expect(find.text('Exhibitions'), findsNWidgets(2));
@@ -28,6 +38,10 @@ void main() {
       ),
       findsOneWidget,
     );
+
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Artworks'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();

@@ -53,8 +53,8 @@ class _DashboardPageState extends State<DashboardPage> {
         index: _selectedTab,
         children: const [
           HomeScreen(),
-          ExploreScreen(),
           ExhibitionsScreen(),
+          ExploreScreen(),
           ProfileScreen(),
         ],
       ),
@@ -71,11 +71,11 @@ class _DashboardPageState extends State<DashboardPage> {
             activeIcon: Icon(Icons.home),
             label: 'Home',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Explore'),
           BottomNavigationBarItem(
             icon: Icon(Icons.inventory_2_outlined),
             label: 'Exhibitions',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Explore'),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
             label: 'Profile',
