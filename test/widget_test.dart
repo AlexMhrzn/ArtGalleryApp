@@ -21,10 +21,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Exhibitions'), findsNWidgets(2));
     expect(find.text('Modern Canvas 2025'), findsOneWidget);
+    expect(
+      find.text(
+        'Open showcase of graduating student works in oil, acrylic, and sculpture.',
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
     expect(find.text('Gallery User'), findsOneWidget);
+  });
+
+  testWidgets('exhibitions switch between upcoming and past and allow RSVP', (
+    tester,
+  ) async {
+    await tester.pumpWidget(createDashboard());
+    await tester.tap(find.byIcon(Icons.inventory_2_outlined));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Light & Shadow Studies'), findsOneWidget);
+    await tester.tap(find.text('RSVP').first);
+    await tester.pumpAndSettle();
+    expect(find.text("RSVP'd"), findsOneWidget);
+
+    await tester.tap(find.text('Past'));
+    await tester.pumpAndSettle();
+    expect(find.text('Between Light & Form'), findsOneWidget);
+    expect(find.text('Light & Shadow Studies'), findsNothing);
   });
 
   testWidgets('search filters the artwork list', (tester) async {
