@@ -22,33 +22,30 @@ class GallerySearchField extends StatelessWidget {
       children: [
         Expanded(
           child: SizedBox(
-            height: 30,
+            height: 44,
             child: TextField(
               controller: controller,
               onSubmitted: (_) => onSearch(),
-              style: const TextStyle(fontSize: 10),
+              style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
                 hintText: 'Search artworks...',
-                hintStyle: const TextStyle(fontSize: 10, color: galleryMuted),
+                hintStyle: const TextStyle(fontSize: 13, color: galleryMuted),
                 filled: true,
                 fillColor: const Color(0xFFFCFAF9),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
               ),
             ),
           ),
         ),
         const SizedBox(width: 6),
         SizedBox(
-          height: 30,
+          height: 44,
           child: ElevatedButton(
             onPressed: onSearch,
             style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               minimumSize: Size.zero,
-              textStyle: const TextStyle(
-                fontSize: 9,
-                fontWeight: FontWeight.w600,
-              ),
+              textStyle: const TextStyle(fontSize: 13),
             ),
             child: const Text('Search'),
           ),
@@ -66,15 +63,15 @@ class GallerySectionHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           const Divider(height: 1, color: galleryLine),
         ],
       ),
@@ -104,15 +101,15 @@ class GalleryArtworkTile extends StatelessWidget {
         ),
       ),
       child: Container(
-        constraints: const BoxConstraints(minHeight: 49),
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: const BoxDecoration(
           border: Border(bottom: BorderSide(color: galleryLine)),
         ),
         child: Row(
           children: [
             _GalleryArtworkThumbnail(hasImage: artwork.hasImage),
-            const SizedBox(width: 8),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,14 +118,14 @@ class GalleryArtworkTile extends StatelessWidget {
                   Text(
                     artwork.title,
                     style: const TextStyle(
-                      fontSize: 10,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     artwork.artist,
-                    style: const TextStyle(fontSize: 9, color: galleryMuted),
+                    style: const TextStyle(fontSize: 12, color: galleryMuted),
                   ),
                 ],
               ),
@@ -139,12 +136,12 @@ class GalleryArtworkTile extends StatelessWidget {
               children: [
                 Text(
                   artwork.price,
-                  style: const TextStyle(fontSize: 9, color: galleryBrown),
+                  style: const TextStyle(fontSize: 12, color: galleryBrown),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 4),
                 const Text(
                   'View',
-                  style: TextStyle(fontSize: 9, color: galleryMuted),
+                  style: TextStyle(fontSize: 11, color: galleryMuted),
                 ),
               ],
             ),
@@ -163,8 +160,8 @@ class GalleryExhibitionPreviewTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 42),
-      padding: const EdgeInsets.symmetric(vertical: 7),
+      constraints: const BoxConstraints(minHeight: 52),
+      padding: const EdgeInsets.symmetric(vertical: 9),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: galleryLine)),
       ),
@@ -174,18 +171,18 @@ class GalleryExhibitionPreviewTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(exhibition.title, style: const TextStyle(fontSize: 10)),
+                Text(exhibition.title, style: const TextStyle(fontSize: 12)),
                 const SizedBox(height: 2),
                 Text(
                   exhibition.location,
-                  style: const TextStyle(fontSize: 9, color: galleryMuted),
+                  style: const TextStyle(fontSize: 11, color: galleryMuted),
                 ),
               ],
             ),
           ),
           Text(
             exhibition.dates,
-            style: const TextStyle(fontSize: 9, color: galleryMuted),
+            style: const TextStyle(fontSize: 11, color: galleryMuted),
           ),
         ],
       ),
@@ -208,33 +205,37 @@ class GalleryExhibitionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(11),
-      decoration: BoxDecoration(border: Border.all(color: galleryLine)),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFCFAF9),
+        border: Border.all(color: galleryLine),
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             exhibition.title,
-            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Text(
             '${exhibition.dates} • ${exhibition.location}',
-            style: const TextStyle(fontSize: 8, color: Color(0xFF443D37)),
+            style: const TextStyle(fontSize: 11, color: Color(0xFF443D37)),
           ),
           const SizedBox(height: 8),
           Text(
             exhibition.description,
             style: const TextStyle(
-              fontSize: 9,
+              fontSize: 12,
               color: Color(0xFF443D37),
               height: 1.35,
             ),
           ),
-          const SizedBox(height: 9),
+          const SizedBox(height: 10),
           SizedBox(
-            height: 21,
+            height: 32,
             child: OutlinedButton(
               onPressed: isRsvped ? null : onRsvp,
               style: OutlinedButton.styleFrom(
@@ -244,7 +245,7 @@ class GalleryExhibitionCard extends StatelessWidget {
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.zero,
                 ),
-                textStyle: const TextStyle(fontSize: 8),
+                textStyle: const TextStyle(fontSize: 11),
               ),
               child: Text(isRsvped ? "RSVP'd" : 'RSVP'),
             ),
@@ -263,19 +264,19 @@ class GalleryArtistTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 30),
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      constraints: const BoxConstraints(minHeight: 42),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: galleryLine)),
       ),
       child: Row(
         children: [
           Expanded(
-            child: Text(artist.name, style: const TextStyle(fontSize: 10)),
+            child: Text(artist.name, style: const TextStyle(fontSize: 12)),
           ),
           Text(
             artist.specialty,
-            style: const TextStyle(fontSize: 9, color: galleryMuted),
+            style: const TextStyle(fontSize: 11, color: galleryMuted),
           ),
         ],
       ),
@@ -292,8 +293,8 @@ class _GalleryArtworkThumbnail extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!hasImage) {
       return Container(
-        width: 33,
-        height: 33,
+        width: 42,
+        height: 42,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: const Color(0xFFF5F3F1),
@@ -301,14 +302,14 @@ class _GalleryArtworkThumbnail extends StatelessWidget {
         ),
         child: const Text(
           'No image',
-          style: TextStyle(fontSize: 7, color: galleryMuted),
+          style: TextStyle(fontSize: 9, color: galleryMuted),
         ),
       );
     }
 
     return Container(
-      width: 33,
-      height: 33,
+      width: 42,
+      height: 42,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: const Color(0xFFE9E2D9),
@@ -321,7 +322,7 @@ class _GalleryArtworkThumbnail extends StatelessWidget {
         ),
         child: const Icon(
           Icons.landscape_outlined,
-          size: 19,
+          size: 24,
           color: Color(0xFF947B5B),
         ),
       ),

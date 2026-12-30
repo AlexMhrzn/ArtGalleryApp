@@ -30,7 +30,7 @@ class _ExhibitionsScreenState extends State<ExhibitionsScreen> {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 9,
+            fontSize: 12,
             color: isSelected ? galleryBrown : Colors.black87,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
           ),
@@ -46,14 +46,14 @@ class _ExhibitionsScreenState extends State<ExhibitionsScreen> {
         : galleryUpcomingExhibitions;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       children: [
         Row(
           children: [
             const Expanded(
               child: Text(
                 'Exhibitions',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
             _filter('Upcoming', showPast: false),
@@ -61,7 +61,7 @@ class _ExhibitionsScreenState extends State<ExhibitionsScreen> {
             _filter('Past', showPast: true),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         ...exhibitions.map(
           (exhibition) => GalleryExhibitionCard(
             exhibition: exhibition,

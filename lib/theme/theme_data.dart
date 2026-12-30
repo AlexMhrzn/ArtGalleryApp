@@ -15,16 +15,59 @@ ThemeData getApplicationTheme() {
       centerTitle: true,
       backgroundColor: applicationPrimaryColor,
       foregroundColor: Colors.white,
-      elevation: 4,
-      shadowColor: Colors.black,
-      titleTextStyle: TextStyle(fontSize: 16, color: Colors.white),
+      elevation: 1,
+      titleTextStyle: TextStyle(
+        fontSize: 18,
+        color: Colors.white,
+        fontWeight: FontWeight.w600,
+      ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: applicationPrimaryColor,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        elevation: 1,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: applicationPrimaryColor,
+        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: applicationPrimaryColor,
+        side: const BorderSide(color: applicationPrimaryColor),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: const Color(0xFFFCFAF9),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+      enabledBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: applicationLineColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: const BorderSide(
+          color: applicationPrimaryColor,
+          width: 1.5,
+        ),
+        borderRadius: BorderRadius.circular(8),
+      ),
+    ),
+    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      backgroundColor: Colors.white,
+      selectedItemColor: applicationPrimaryColor,
+      unselectedItemColor: applicationMutedColor,
+      selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
+      elevation: 3,
     ),
   );
 }

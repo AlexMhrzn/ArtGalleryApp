@@ -19,16 +19,16 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 42,
+        toolbarHeight: 56,
         centerTitle: false,
         backgroundColor: Colors.white,
         foregroundColor: Colors.black87,
-        elevation: 0,
-        titleSpacing: 8,
+        elevation: 1,
+        titleSpacing: 16,
         title: const Text(
           'AGMS Mobile',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
           ),
@@ -38,11 +38,11 @@ class _DashboardPageState extends State<DashboardPage> {
             onPressed: () => setState(() => _selectedTab = 3),
             style: TextButton.styleFrom(
               foregroundColor: galleryMuted,
-              textStyle: const TextStyle(fontSize: 10),
+              textStyle: const TextStyle(fontSize: 12),
             ),
             child: const Text('User'),
           ),
-          const SizedBox(width: 2),
+          const SizedBox(width: 8),
         ],
         bottom: const PreferredSize(
           preferredSize: Size.fromHeight(1),
@@ -62,9 +62,9 @@ class _DashboardPageState extends State<DashboardPage> {
         currentIndex: _selectedTab,
         onTap: (index) => setState(() => _selectedTab = index),
         type: BottomNavigationBarType.fixed,
-        selectedFontSize: 9,
-        unselectedFontSize: 9,
-        iconSize: 17,
+        selectedFontSize: 11,
+        unselectedFontSize: 10,
+        iconSize: 21,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),

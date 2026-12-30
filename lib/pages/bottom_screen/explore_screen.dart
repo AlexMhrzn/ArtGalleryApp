@@ -42,20 +42,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final artworks = _filteredArtworks;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(8, 14, 8, 16),
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
       children: [
         const Text(
           'Explore Artworks',
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 4),
         const Text(
           'Discover pieces from our gallery collection.',
-          style: TextStyle(fontSize: 10, color: galleryMuted),
+          style: TextStyle(fontSize: 13, color: galleryMuted),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 18),
         GallerySearchField(controller: _searchController, onSearch: _search),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         ...artworks.map((artwork) => GalleryArtworkTile(artwork: artwork)),
         if (artworks.isEmpty)
           const Padding(
