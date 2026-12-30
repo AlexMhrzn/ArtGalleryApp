@@ -38,17 +38,18 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('Modern Canvas 2027'), findsOneWidget);
-
     await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
     expect(find.text('Explore Artworks'), findsOneWidget);
     expect(find.text('Monsoon Reflections'), findsOneWidget);
+    expect(find.text('NPR 74,000'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
-    expect(find.text('Aarav Shrestha'), findsOneWidget);
-    expect(find.text('aarav.shrestha@example.com'), findsOneWidget);
+    expect(find.text('Alex Maharjan'), findsOneWidget);
+    expect(find.text('alex.maharjan@example.com'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
   });
 
   testWidgets('signup asks for first and last name separately', (tester) async {

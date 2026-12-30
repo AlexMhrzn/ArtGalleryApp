@@ -50,8 +50,8 @@ class GalleryProfile {
 }
 
 const galleryProfile = GalleryProfile(
-  name: 'Aarav Shrestha',
-  email: 'aarav.shrestha@example.com',
+  name: 'Alex Maharjan',
+  email: 'alex.maharjan@example.com',
   role: 'Collector',
   savedArtworkCount: 3,
   upcomingVisitCount: 2,
@@ -60,47 +60,47 @@ const galleryProfile = GalleryProfile(
 const galleryArtworks = [
   GalleryArtwork(
     title: 'Earthy Textures',
-    artist: 'Priya Sharma',
-    price: 'Rs. 82,500',
+    artist: 'Ram Shrestha',
+    price: 'NPR 82,500',
     hasImage: true,
   ),
   GalleryArtwork(
     title: 'Serenade in Clay',
-    artist: 'Rix Prajapati',
-    price: 'Rs. 50,500',
+    artist: 'Hari Prajapati',
+    price: 'NPR 50,500',
   ),
   GalleryArtwork(
     title: 'Quiet Horizon',
-    artist: 'Elena Rostova',
-    price: 'Rs. 64,000',
+    artist: 'Sita Sharma',
+    price: 'NPR 64,000',
     hasImage: true,
   ),
   GalleryArtwork(
     title: 'Monsoon Reflections',
-    artist: 'Kavya Thapa',
-    price: 'Rs. 74,000',
+    artist: 'Gita Thapa',
+    price: 'NPR 74,000',
     hasImage: true,
   ),
   GalleryArtwork(
     title: 'Threads of Memory',
-    artist: 'Saanvi Joshi',
-    price: 'Rs. 58,000',
+    artist: 'Bikash Joshi',
+    price: 'NPR 58,000',
   ),
   GalleryArtwork(
     title: 'Blue Courtyard',
-    artist: 'Samir Shrestha',
-    price: 'Rs. 91,500',
+    artist: 'Maya Maharjan',
+    price: 'NPR 91,500',
     hasImage: true,
   ),
   GalleryArtwork(
     title: 'Paper Garden',
-    artist: 'Nisha Adhikari',
-    price: 'Rs. 42,000',
+    artist: 'Suman Adhikari',
+    price: 'NPR 42,000',
   ),
   GalleryArtwork(
     title: 'Patan at Dusk',
-    artist: 'Mira Maharjan',
-    price: 'Rs. 65,000',
+    artist: 'Nisha Karki',
+    price: 'NPR 65,000',
     hasImage: true,
   ),
 ];
@@ -162,10 +162,11 @@ const galleryPastExhibitions = [
 ];
 
 const galleryArtists = [
-  GalleryArtist(name: 'Rix Prajapati', specialty: 'Sculptor'),
-  GalleryArtist(name: 'Elena Rostova', specialty: 'Printmaker'),
-  GalleryArtist(name: 'Priya Sharma', specialty: 'Painter'),
-  GalleryArtist(name: 'Kavya Thapa', specialty: 'Mixed-media artist'),
-  GalleryArtist(name: 'Samir Shrestha', specialty: 'Photographer'),
-  GalleryArtist(name: 'Nisha Adhikari', specialty: 'Illustrator'),
+  GalleryArtist(name: 'Ram Shrestha', specialty: 'Painter'),
+  GalleryArtist(name: 'Hari Prajapati', specialty: 'Sculptor'),
+  GalleryArtist(name: 'Sita Sharma', specialty: 'Printmaker'),
+  GalleryArtist(name: 'Gita Thapa', specialty: 'Mixed-media artist'),
+  GalleryArtist(name: 'Maya Maharjan', specialty: 'Photographer'),
+  GalleryArtist(name: 'Suman Adhikari', specialty: 'Illustrator'),
+  GalleryArtist(name: 'Nisha Karki', specialty: 'Textile artist'),
 ];
