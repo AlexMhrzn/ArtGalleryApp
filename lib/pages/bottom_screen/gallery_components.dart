@@ -50,13 +50,8 @@ class GallerySearchField extends StatelessWidget {
           child: ElevatedButton(
             onPressed: onSearch,
             style: ElevatedButton.styleFrom(
-              backgroundColor: galleryBrown,
-              foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               minimumSize: Size.zero,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
               textStyle: const TextStyle(
                 fontSize: 9,
                 fontWeight: FontWeight.w600,

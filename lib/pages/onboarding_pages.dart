@@ -57,7 +57,7 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                 onPressed: () {
                   Navigator.pushReplacementNamed(context, '/login');
                 },
-                child: Text('Skip', style: TextStyle(color: brown)),
+                child: const Text('Skip'),
               ),
             ),
 
@@ -134,10 +134,6 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: brown,
-                    foregroundColor: Colors.white,
-                  ),
                   onPressed: nextPage,
                   child: Text(currentPage == 2 ? 'Get Started' : 'Next'),
                 ),

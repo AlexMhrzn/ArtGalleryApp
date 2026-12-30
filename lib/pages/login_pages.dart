@@ -13,8 +13,6 @@ class _LoginPageState extends State<LoginPage> {
 
   bool showPassword = false;
 
-  final Color brown = const Color(0xFF4A2B0B);
-
   @override
   void dispose() {
     emailController.dispose();
@@ -102,10 +100,7 @@ class _LoginPageState extends State<LoginPage> {
                         showPassword = !showPassword;
                       });
                     },
-                    child: Text(
-                      showPassword ? 'Hide' : 'Show',
-                      style: TextStyle(color: brown),
-                    ),
+                    child: Text(showPassword ? 'Hide' : 'Show'),
                   ),
                 ),
               ),
@@ -114,10 +109,6 @@ class _LoginPageState extends State<LoginPage> {
                 width: double.infinity,
                 height: 48,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: brown,
-                    foregroundColor: Colors.white,
-                  ),
                   onPressed: () {
                     Navigator.pushReplacementNamed(context, '/dashboard');
                   },
@@ -132,20 +123,14 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   TextButton(
                     onPressed: () {},
-                    child: Text(
-                      'Forgot password?',
-                      style: TextStyle(color: brown),
-                    ),
+                    child: const Text('Forgot password?'),
                   ),
 
                   TextButton(
                     onPressed: () {
                       Navigator.pushNamed(context, '/signup');
                     },
-                    child: Text(
-                      'Create an account',
-                      style: TextStyle(color: brown),
-                    ),
+                    child: const Text('Create an account'),
                   ),
                 ],
               ),

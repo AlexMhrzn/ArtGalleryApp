@@ -16,10 +16,7 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create Account'),
-        backgroundColor: brown,
-      ),
+      appBar: AppBar(title: const Text('Create Account')),
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -72,10 +69,7 @@ class _SignupPageState extends State<SignupPage> {
                       showPassword = !showPassword;
                     });
                   },
-                  child: Text(
-                    showPassword ? 'Hide' : 'Show',
-                    style: TextStyle(color: brown),
-                  ),
+                  child: Text(showPassword ? 'Hide' : 'Show'),
                 ),
               ),
             ),
@@ -112,10 +106,6 @@ class _SignupPageState extends State<SignupPage> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: brown,
-                  foregroundColor: Colors.white,
-                ),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Sign up button pressed')),
@@ -131,10 +121,7 @@ class _SignupPageState extends State<SignupPage> {
                 onPressed: () {
                   Navigator.pushReplacementNamed(context, '/login');
                 },
-                child: Text(
-                  'Already have an account? Log In',
-                  style: TextStyle(color: brown),
-                ),
+                child: const Text('Already have an account? Log In'),
               ),
             ),
           ],
