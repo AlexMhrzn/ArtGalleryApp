@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 20),
         const GallerySectionHeading('Available Artworks'),
         ...artworks
-            .take(2)
+            .take(3)
             .map((artwork) => GalleryArtworkTile(artwork: artwork)),
         if (artworks.isEmpty)
           const Padding(

@@ -31,21 +31,24 @@ void main() {
     await tester.tap(find.byIcon(Icons.inventory_2_outlined));
     await tester.pumpAndSettle();
     expect(find.text('Exhibitions'), findsNWidgets(2));
-    expect(find.text('Modern Canvas 2025'), findsOneWidget);
+    expect(find.text('Modern Canvas 2027'), findsOneWidget);
     expect(
       find.text(
         'Open showcase of graduating student works in oil, acrylic, and sculpture.',
       ),
       findsOneWidget,
     );
+    expect(find.text('Modern Canvas 2027'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
     expect(find.text('Explore Artworks'), findsOneWidget);
+    expect(find.text('Monsoon Reflections'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
-    expect(find.text('Gallery User'), findsOneWidget);
+    expect(find.text('Aarav Shrestha'), findsOneWidget);
+    expect(find.text('aarav.shrestha@example.com'), findsOneWidget);
   });
 
   testWidgets('signup asks for first and last name separately', (tester) async {

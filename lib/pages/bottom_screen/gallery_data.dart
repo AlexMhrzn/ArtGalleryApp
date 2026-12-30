@@ -33,6 +33,30 @@ class GalleryArtist {
   final String specialty;
 }
 
+class GalleryProfile {
+  const GalleryProfile({
+    required this.name,
+    required this.email,
+    required this.role,
+    required this.savedArtworkCount,
+    required this.upcomingVisitCount,
+  });
+
+  final String name;
+  final String email;
+  final String role;
+  final int savedArtworkCount;
+  final int upcomingVisitCount;
+}
+
+const galleryProfile = GalleryProfile(
+  name: 'Aarav Shrestha',
+  email: 'aarav.shrestha@example.com',
+  role: 'Collector',
+  savedArtworkCount: 3,
+  upcomingVisitCount: 2,
+);
+
 const galleryArtworks = [
   GalleryArtwork(
     title: 'Earthy Textures',
@@ -51,40 +75,97 @@ const galleryArtworks = [
     price: 'Rs. 64,000',
     hasImage: true,
   ),
+  GalleryArtwork(
+    title: 'Monsoon Reflections',
+    artist: 'Kavya Thapa',
+    price: 'Rs. 74,000',
+    hasImage: true,
+  ),
+  GalleryArtwork(
+    title: 'Threads of Memory',
+    artist: 'Saanvi Joshi',
+    price: 'Rs. 58,000',
+  ),
+  GalleryArtwork(
+    title: 'Blue Courtyard',
+    artist: 'Samir Shrestha',
+    price: 'Rs. 91,500',
+    hasImage: true,
+  ),
+  GalleryArtwork(
+    title: 'Paper Garden',
+    artist: 'Nisha Adhikari',
+    price: 'Rs. 42,000',
+  ),
+  GalleryArtwork(
+    title: 'Patan at Dusk',
+    artist: 'Mira Maharjan',
+    price: 'Rs. 65,000',
+    hasImage: true,
+  ),
 ];
 
 const galleryUpcomingExhibitions = [
   GalleryExhibition(
-    title: 'Modern Canvas 2025',
-    dates: 'Nov 15 – Nov 30, 2025',
+    title: 'Modern Canvas 2027',
+    dates: 'Feb 15 – Feb 28, 2027',
     location: 'Main Gallery, Room 102',
     description: 'Open showcase of graduating student works in oil, acrylic, and sculpture.',
   ),
   GalleryExhibition(
     title: 'Earth & Clay',
-    dates: 'Dec 05 – Dec 20, 2025',
+    dates: 'Mar 05 – Mar 20, 2027',
     location: 'West Wing Gallery',
     description: 'Curated collection of mineral and clay artworks by regional independent artists.',
   ),
   GalleryExhibition(
     title: 'Light & Shadow Studies',
-    dates: 'Jan 10 – Jan 25, 2026',
+    dates: 'Apr 10 – Apr 25, 2027',
     location: 'North Atrium',
     description: 'Monochrome photography and charcoal studies exploring architectural contrast.',
+  ),
+  GalleryExhibition(
+    title: 'Living Color',
+    dates: 'May 10 – May 24, 2027',
+    location: 'East Gallery',
+    description: 'A bright collection of paintings and mixed-media work inspired by everyday life.',
+  ),
+  GalleryExhibition(
+    title: 'Patan Atelier Week',
+    dates: 'Jun 04 – Jun 18, 2027',
+    location: 'Patan Studio Hall',
+    description: 'Meet local artists and explore new work across printmaking, ceramics, and textiles.',
   ),
 ];
 
 const galleryPastExhibitions = [
   GalleryExhibition(
     title: 'Between Light & Form',
-    dates: 'Sep 04 – Sep 18, 2025',
+    dates: 'Sep 04 – Sep 18, 2026',
     location: 'South Gallery',
     description:
         'A collection of contemporary works exploring shape, color, and light.',
+  ),
+  GalleryExhibition(
+    title: 'Sketches of the Valley',
+    dates: 'May 02 – May 16, 2026',
+    location: 'Studio Gallery',
+    description: 'Sketches and studies capturing the architecture and daily life of the valley.',
+  ),
+  GalleryExhibition(
+    title: 'Winter Salon',
+    dates: 'Jan 12 – Jan 26, 2026',
+    location: 'Main Gallery',
+    description:
+        'A winter group exhibition featuring emerging painters and sculptors.',
   ),
 ];
 
 const galleryArtists = [
   GalleryArtist(name: 'Rix Prajapati', specialty: 'Sculptor'),
   GalleryArtist(name: 'Elena Rostova', specialty: 'Printmaker'),
+  GalleryArtist(name: 'Priya Sharma', specialty: 'Painter'),
+  GalleryArtist(name: 'Kavya Thapa', specialty: 'Mixed-media artist'),
+  GalleryArtist(name: 'Samir Shrestha', specialty: 'Photographer'),
+  GalleryArtist(name: 'Nisha Adhikari', specialty: 'Illustrator'),
 ];
