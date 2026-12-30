@@ -1,4 +1,5 @@
 import 'package:artgallery/pages/dashboard_pages.dart';
+import 'package:artgallery/pages/signup_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -31,6 +32,16 @@ void main() {
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
     expect(find.text('Gallery User'), findsOneWidget);
+  });
+
+  testWidgets('signup asks for first and last name separately', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: SignupPage()));
+
+    expect(find.text('First Name'), findsOneWidget);
+    expect(find.text('Last Name'), findsOneWidget);
+    expect(find.text('Enter your first name'), findsOneWidget);
+    expect(find.text('Enter your last name'), findsOneWidget);
+    expect(find.text('Full Name'), findsNothing);
   });
 
   testWidgets('exhibitions switch between upcoming and past and allow RSVP', (

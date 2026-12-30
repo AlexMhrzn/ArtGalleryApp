@@ -25,12 +25,22 @@ class _SignupPageState extends State<SignupPage> {
 
             const SizedBox(height: 24),
 
-            const Text('Full Name'),
+            const Text('First Name'),
 
             const SizedBox(height: 7),
 
             const TextField(
-              decoration: InputDecoration(hintText: 'Enter your full name'),
+              decoration: InputDecoration(hintText: 'Enter your first name'),
+            ),
+
+            const SizedBox(height: 16),
+
+            const Text('Last Name'),
+
+            const SizedBox(height: 7),
+
+            const TextField(
+              decoration: InputDecoration(hintText: 'Enter your last name'),
             ),
 
             const SizedBox(height: 16),
