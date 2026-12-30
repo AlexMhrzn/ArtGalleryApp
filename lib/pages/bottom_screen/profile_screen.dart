@@ -1,4 +1,5 @@
 import 'package:artgallery/pages/bottom_screen/gallery_components.dart';
+import 'package:artgallery/theme/theme_data.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -16,8 +17,12 @@ class ProfileScreen extends StatelessWidget {
         const SizedBox(height: 16),
         const CircleAvatar(
           radius: 28,
-          backgroundColor: Color(0xFFF5F0EB),
-          child: Icon(Icons.person_outline, color: galleryBrown, size: 30),
+          backgroundColor: applicationAvatarBackgroundColor,
+          child: Icon(
+            Icons.person_outline,
+            color: applicationPrimaryColor,
+            size: 30,
+          ),
         ),
         const SizedBox(height: 8),
         const Center(

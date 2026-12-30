@@ -11,8 +11,6 @@ class _SignupPageState extends State<SignupPage> {
   String accountRole = 'Collector';
   bool showPassword = false;
 
-  final Color brown = const Color(0xFF4A2B0B);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,10 +30,7 @@ class _SignupPageState extends State<SignupPage> {
             const SizedBox(height: 7),
 
             const TextField(
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: 'Enter your full name',
-              ),
+              decoration: InputDecoration(hintText: 'Enter your full name'),
             ),
 
             const SizedBox(height: 16),
@@ -46,10 +41,7 @@ class _SignupPageState extends State<SignupPage> {
 
             const TextField(
               keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: 'Enter your email',
-              ),
+              decoration: InputDecoration(hintText: 'Enter your email'),
             ),
 
             const SizedBox(height: 16),
@@ -61,7 +53,6 @@ class _SignupPageState extends State<SignupPage> {
             TextField(
               obscureText: !showPassword,
               decoration: InputDecoration(
-                border: const OutlineInputBorder(),
                 hintText: 'Create a password',
                 suffixIcon: TextButton(
                   onPressed: () {
@@ -87,7 +78,6 @@ class _SignupPageState extends State<SignupPage> {
                     Radio<String>(
                       value: role,
                       groupValue: accountRole,
-                      activeColor: brown,
                       onChanged: (value) {
                         setState(() {
                           accountRole = value!;

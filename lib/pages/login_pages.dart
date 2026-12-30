@@ -36,7 +36,10 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 8),
 
-              const Divider(thickness: 2, color: Colors.blue),
+              Divider(
+                thickness: 2,
+                color: Theme.of(context).colorScheme.primary,
+              ),
 
               const SizedBox(height: 12),
 
@@ -71,7 +74,6 @@ class _LoginPageState extends State<LoginPage> {
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 14,
@@ -89,7 +91,6 @@ class _LoginPageState extends State<LoginPage> {
                 controller: passwordController,
                 obscureText: !showPassword,
                 decoration: InputDecoration(
-                  border: const OutlineInputBorder(),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 14,

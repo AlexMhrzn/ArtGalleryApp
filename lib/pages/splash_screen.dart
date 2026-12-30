@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'dart:async';
+
+import 'package:artgallery/theme/theme_data.dart';
+import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -10,8 +11,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final Color brown = const Color(0xFF4A2B0B);
-
   @override
   void initState() {
     super.initState();
@@ -25,7 +24,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -33,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const Icon(
               Icons.palette_outlined,
               size: 100,
-              color: Color(0xFF4A2B0B),
+              color: applicationPrimaryColor,
             ),
 
             const SizedBox(height: 20),
@@ -43,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF4A2B0B),
+                color: applicationPrimaryColor,
               ),
             ),
 
@@ -56,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
             const SizedBox(height: 40),
 
-            const CircularProgressIndicator(color: Color(0xFF4A2B0B)),
+            const CircularProgressIndicator(),
           ],
         ),
       ),

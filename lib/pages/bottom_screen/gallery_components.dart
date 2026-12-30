@@ -1,9 +1,10 @@
 import 'package:artgallery/pages/bottom_screen/gallery_data.dart';
+import 'package:artgallery/theme/theme_data.dart';
 import 'package:flutter/material.dart';
 
-const galleryBrown = Color(0xFF4A2B0B);
-const galleryMuted = Color(0xFF817568);
-const galleryLine = Color(0xFFECE8E4);
+const galleryBrown = applicationPrimaryColor;
+const galleryMuted = applicationMutedColor;
+const galleryLine = applicationLineColor;
 
 class GallerySearchField extends StatelessWidget {
   const GallerySearchField({
@@ -32,14 +33,6 @@ class GallerySearchField extends StatelessWidget {
                 filled: true,
                 fillColor: const Color(0xFFFCFAF9),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: galleryLine),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: galleryBrown),
-                  borderRadius: BorderRadius.circular(4),
-                ),
               ),
             ),
           ),
@@ -245,9 +238,6 @@ class GalleryExhibitionCard extends StatelessWidget {
             child: OutlinedButton(
               onPressed: isRsvped ? null : onRsvp,
               style: OutlinedButton.styleFrom(
-                foregroundColor: galleryBrown,
-                disabledForegroundColor: galleryBrown,
-                side: const BorderSide(color: galleryBrown),
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,

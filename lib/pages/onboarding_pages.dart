@@ -1,3 +1,4 @@
+import 'package:artgallery/theme/theme_data.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingPages extends StatefulWidget {
@@ -11,8 +12,6 @@ class _OnboardingPagesState extends State<OnboardingPages> {
   final PageController pageController = PageController();
 
   int currentPage = 0;
-
-  final Color brown = const Color(0xFF4A2B0B);
 
   final List<Map<String, dynamic>> pages = [
     {
@@ -46,7 +45,6 @@ class _OnboardingPagesState extends State<OnboardingPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
@@ -77,7 +75,11 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(pages[index]['icon'], size: 130, color: brown),
+                        Icon(
+                          pages[index]['icon'],
+                          size: 130,
+                          color: applicationPrimaryColor,
+                        ),
 
                         const SizedBox(height: 50),
 
@@ -118,7 +120,9 @@ class _OnboardingPagesState extends State<OnboardingPages> {
                   height: 8,
                   width: currentPage == index ? 25 : 8,
                   decoration: BoxDecoration(
-                    color: currentPage == index ? brown : Colors.grey.shade300,
+                    color: currentPage == index
+                        ? applicationPrimaryColor
+                        : Colors.grey.shade300,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
