@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:artgallery/pages/dashboard_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:artgallery/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  Widget createDashboard() {
+    return const MaterialApp(home: DashboardPage());
+  }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('dashboard shows the gallery home and bottom navigation', (
+    tester,
+  ) async {
+    await tester.pumpWidget(createDashboard());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('AGMS Mobile'), findsOneWidget);
+    expect(find.text('Welcome to AGMS Mobile'), findsOneWidget);
+    expect(find.text('Earthy Textures'), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.inventory_2_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Exhibitions'), findsNWidgets(2));
+    expect(find.text('Modern Canvas 2025'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.person_outline));
+    await tester.pumpAndSettle();
+    expect(find.text('Gallery User'), findsOneWidget);
+  });
+
+  testWidgets('search filters the artwork list', (tester) async {
+    await tester.pumpWidget(createDashboard());
+
+    await tester.enterText(find.byType(TextField).first, 'Serenade');
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Serenade in Clay'), findsOneWidget);
+    expect(find.text('Earthy Textures'), findsNothing);
   });
 }
